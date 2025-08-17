@@ -51,13 +51,8 @@ fn main() -> Result<(), Error> {
     let data_types = exec_generator(config.generator, &schemas, &meta_types)?;
     let module = exec_render(config.renderer, &data_types)?;
     let code = module.to_token_stream().to_string();
-
-    // Print the generated code to stdout.
-    println!("{code}");
-
+    
     let code = rust_fmt_pretty_print(code)?;
-
-    // let code = code.replace("pub type String = String;", "");
 
     let mut file = File::create("src/xml.rs")?;
     file.write_all(code.to_string().as_bytes())?;

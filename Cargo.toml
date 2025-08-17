@@ -1,0 +1,15 @@
+[package]
+name = "xsd-test"
+version = "0.1.0"
+edition = "2024"
+
+[build-dependencies]
+xsd-parser = "1.2.0"
+quote = "1.0.40"
+anyhow = "1.0.99"
+
+[dependencies]
+xsd-parser = "1.2.0"
+num = "0.4.3"
+anyhow = "1.0"
+quick-xml = "0.37.5"
